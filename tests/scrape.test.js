@@ -62,6 +62,24 @@ describe("handles", () => {
     assert.equal(cleanHandle("https://www.instagram.com/nasa/"), "nasa");
     assert.throws(() => cleanHandle("not a handle"), /is not an Instagram handle/);
   });
+
+  test("the handle comes from any Instagram profile URL", () => {
+    assert.equal(cleanHandle("instagram.com/nasa"), "nasa");
+    assert.equal(cleanHandle("https://instagram.com/nasa/reels/"), "nasa");
+    assert.equal(cleanHandle("https://www.instagram.com/nasa?igsh=abc123"), "nasa");
+    assert.equal(cleanHandle("nat.geo"), "nat.geo");
+  });
+
+  test("a URL on another host is rejected", () => {
+    for (const url of [
+      "https://evil.com/instagram.com/nasa",
+      "https://instagram.com.evil.com/nasa",
+      "https://notinstagram.com/nasa",
+      "https://www.instagram.com/",
+    ]) {
+      assert.throws(() => cleanHandle(url), /is not an Instagram handle/);
+    }
+  });
 });
 
 describe("what the API answers", () => {
@@ -348,7 +366,7 @@ describe("the README", () => {
       readme.includes(sample.split("\n").slice(0, 19).join("\n")),
       "README excerpt drifted from the file",
     );
-    assert.ok(readme.includes("](examples/sample_output.json)"));
+    assert.ok(readme.includes("/blob/main/examples/sample_output.json)")); // absolute: npm shows this README
   });
 
   test("every in-page link has its heading", async () => {
@@ -361,5 +379,13 @@ describe("the README", () => {
     for (const [, anchor] of readme.matchAll(/\]\(#([^)]+)\)/g)) {
       assert.ok(anchors.has(anchor), `#${anchor} points at no heading`);
     }
+  });
+});
+
+describe("the package", () => {
+  test("VERSION in src/index.js matches package.json", async () => {
+    const { VERSION } = await import("../src/index.js");
+    const pkg = JSON.parse(await readFile(join(ROOT, "package.json"), "utf8"));
+    assert.equal(VERSION, pkg.version, "bump both, or the publish workflow stops");
   });
 });
