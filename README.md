@@ -4,7 +4,7 @@
 
 使用 Node.js 和 JavaScript 将 Instagram 个人资料、帖子、Reels 和评论抓取为 JSON。无需登录 Instagram，无需访问令牌，无需浏览器。基于 [Bright Data Instagram 爬虫工具 API](https://www.bright.cn/products/web-scraper/instagram?utm_source=github&utm_medium=referral&utm_content=instagram-scraper-node) 构建。新账户每月可获得 5,000 个免费积分。
 
-[![实时检查](https://github.com/bright-cn/instagram-scraper-node/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/instagram-scraper-node/actions/workflows/live.yml) [![最后验证](https://img.shields.io/badge/last%20verified-11%20Nov%202026-brightgreen)](https://github.com/bright-cn/instagram-scraper-node/actions/workflows/live.yml) <!-- verified: rewritten by the weekly run -->
+[![实时检查](https://github.com/bright-cn/instagram-scraper-node/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/instagram-scraper-node/actions/workflows/live.yml) [![最后验证](https://img.shields.io/badge/last%20verified-30%20Nov%202026-brightgreen)](https://github.com/bright-cn/instagram-scraper-node/actions/workflows/live.yml) <!-- verified: rewritten by the weekly run -->
 
 [快速开始](#如何使用-nodejs-抓取-instagram-数据) · [无需登录](#无需登录或访问令牌即可抓取-instagram) · [CLI](#批量-instagram-抓取-cli) · [端点](#抓取-instagram-帖子个人资料reels-和评论) · [数据](#instagram-帖子数据字段json) · [错误](#instagram-抓取工具错误) · [MCP 和 Claude Code](#instagram-mcp-服务器和-claude-code-技能) · [免费积分](#这个-instagram-爬虫工具免费吗) · [文档](https://docs.brightdata.com/products/scrapers/instagram/introduction) · [支持](#支持)
 
